@@ -1,1023 +1,713 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Guía Didáctica Interactiva | Matemáticas 4° Primaria | Lección 1</title>
-  <style>
-    :root{
-      --naranja:#db6015;
-      --amarillo:#f7be00;
-      --azul:#244b5a;
-      --rojo:#993921;
-      --fondo:#f0f8ff;
-      --blanco:#ffffff;
-      --texto:#24313a;
-      --gris:#edf4f7;
-      --verde:#2d8a57;
-      --sombra:0 18px 40px rgba(36,75,90,.14);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Guía Didáctica Escolaris - Ángulos y Rectas</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        escolaris: {
+                            orange: '#db6015',
+                            yellow: '#f7be00',
+                            blue: '#244b5a',
+                            red: '#993921',
+                            bg: '#f0f8ff',
+                            white: '#ffffff'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'pulse-glow': 'pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 1, transform: 'scale(1)' },
+                            '50%': { opacity: .7, transform: 'scale(1.1)', boxShadow: '0 0 15px #f7be00' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 
-    *{box-sizing:border-box;margin:0;padding:0}
+    <style>
+        body {
+            background-color: #f0f8ff; /* Escolaris bg */
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden; /* Prevent scrolling outside the iframe */
+        }
 
-    html,body{
-      width:100%;
-      min-height:100%;
-      overflow:hidden;
-    }
+        #presentation-container {
+            width: 100%;
+            max-width: 960px; /* Optimal presentation width */
+            aspect-ratio: 16 / 9; /* Standard presentation ratio */
+            background-color: white;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(36, 75, 90, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
 
-    body{
-      font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background:linear-gradient(135deg,var(--fondo),#ffffff 58%,#fff5d6);
-      color:var(--texto);
-    }
+        /* Adjust height for mobile portrait to avoid squishing */
+        @media (max-aspect-ratio: 1/1) {
+            #presentation-container {
+                aspect-ratio: 4 / 5;
+                height: 95vh;
+            }
+        }
 
-    .app{
-      width:100vw;
-      height:100vh;
-      position:relative;
-      overflow:hidden;
-    }
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 2rem;
+            position: absolute;
+            top: 0;
+            left: 0;
+            flex-direction: column;
+            background-color: #ffffff;
+        }
 
-    .slides{
-      width:100%;
-      height:100%;
-      display:flex;
-      transition:transform .45s ease;
-    }
+        .slide.active {
+            display: flex;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
 
-    .slide{
-      min-width:100%;
-      height:100%;
-      padding:clamp(20px,4vw,46px) clamp(58px,8vw,96px);
-      display:grid;
-      place-items:center;
-      position:relative;
-    }
+        /* Navigation Arrows */
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(36, 75, 90, 0.1);
+            color: #244b5a;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 50;
+            transition: all 0.2s;
+        }
+        
+        .nav-arrow:hover {
+            background: #244b5a;
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
 
-    .page{
-      width:min(1100px,100%);
-      height:min(680px,92vh);
-      background:rgba(255,255,255,.92);
-      border:1px solid rgba(36,75,90,.12);
-      border-radius:32px;
-      box-shadow:var(--sombra);
-      padding:clamp(22px,4vw,44px);
-      position:relative;
-      overflow:auto;
-    }
+        .nav-arrow:active {
+            transform: translateY(-50%) scale(0.95);
+        }
 
-    .page::before{
-      content:"";
-      position:absolute;
-      inset:14px;
-      border:1px solid rgba(36,75,90,.08);
-      border-radius:24px;
-      pointer-events:none;
-    }
+        #prev-btn { left: 1rem; }
+        #next-btn { right: 1rem; }
 
-    .brand{
-      position:absolute;
-      top:18px;
-      left:24px;
-      display:flex;
-      align-items:center;
-      gap:10px;
-      font-weight:800;
-      color:var(--azul);
-      z-index:2;
-      font-size:.95rem;
-    }
+        /* Interactive Elements */
+        .tap-btn {
+            transition: all 0.2s;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .tap-btn:active { transform: scale(0.97); }
 
-    .owl{
-      width:38px;
-      height:38px;
-      border-radius:50%;
-      background:radial-gradient(circle at 50% 43%, #fff 0 27%, var(--amarillo) 28% 54%, var(--naranja) 55% 100%);
-      border:3px solid var(--azul);
-      position:relative;
-      box-shadow:0 6px 14px rgba(36,75,90,.16);
-    }
+        /* Feedback Modal Base */
+        .feedback-overlay {
+            display: none;
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255, 255, 255, 0.9);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 2rem;
+            backdrop-filter: blur(4px);
+        }
 
-    .owl::before,.owl::after{
-      content:"";
-      width:8px;
-      height:8px;
-      border-radius:50%;
-      background:var(--azul);
-      position:absolute;
-      top:11px;
-    }
-    .owl::before{left:9px}
-    .owl::after{right:9px}
+        .feedback-overlay.active { display: flex; animation: fadeIn 0.3s forwards; }
 
-    .lesson-tag{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      padding:8px 14px;
-      border-radius:999px;
-      background:rgba(219,96,21,.12);
-      border:1px solid rgba(219,96,21,.18);
-      color:var(--rojo);
-      font-weight:800;
-      font-size:.92rem;
-      margin-bottom:16px;
-    }
-
-    h1,h2,h3{
-      color:var(--azul);
-      font-weight:900;
-      line-height:1.08;
-    }
-
-    h1{
-      font-size:clamp(2.2rem,5vw,4.6rem);
-      max-width:880px;
-      letter-spacing:-1.4px;
-      margin-bottom:16px;
-    }
-
-    h2{
-      font-size:clamp(1.8rem,3.5vw,3.15rem);
-      letter-spacing:-.7px;
-      margin-bottom:18px;
-    }
-
-    h3{
-      font-size:1.25rem;
-      margin-bottom:8px;
-    }
-
-    p{
-      font-size:clamp(1rem,1.5vw,1.22rem);
-      line-height:1.55;
-      color:#42535b;
-    }
-
-    .lead{
-      font-size:clamp(1.15rem,2vw,1.55rem);
-      max-width:840px;
-    }
-
-    .hero-grid{
-      display:grid;
-      grid-template-columns:1.1fr .9fr;
-      gap:28px;
-      align-items:center;
-      height:100%;
-    }
-
-    .hero-art{
-      background:linear-gradient(135deg,rgba(247,190,0,.25),rgba(219,96,21,.12));
-      border:1px solid rgba(219,96,21,.16);
-      border-radius:30px;
-      min-height:390px;
-      display:grid;
-      place-items:center;
-      position:relative;
-      overflow:hidden;
-    }
-
-    .big-protractor{
-      width:min(360px,80%);
-      aspect-ratio:2/1;
-      border:16px solid var(--naranja);
-      border-bottom:none;
-      border-radius:360px 360px 0 0;
-      position:relative;
-      background:rgba(255,255,255,.55);
-    }
-
-    .big-protractor::before{
-      content:"90°";
-      position:absolute;
-      left:50%;
-      bottom:22px;
-      transform:translateX(-50%);
-      color:var(--azul);
-      font-weight:900;
-      font-size:2rem;
-    }
-
-    .ray-one,.ray-two{
-      position:absolute;
-      height:8px;
-      width:160px;
-      background:var(--azul);
-      left:50%;
-      bottom:0;
-      transform-origin:left center;
-      border-radius:999px;
-    }
-    .ray-one{transform:rotate(0deg)}
-    .ray-two{transform:rotate(-48deg)}
-
-    .objectives,.cards,.two-col,.three-col{
-      display:grid;
-      gap:18px;
-      margin-top:18px;
-    }
-    .objectives{grid-template-columns:repeat(3,1fr)}
-    .two-col{grid-template-columns:1fr 1fr}
-    .three-col{grid-template-columns:repeat(3,1fr)}
-
-    .card{
-      background:#fff;
-      border:1px solid rgba(36,75,90,.12);
-      border-radius:24px;
-      padding:22px;
-      box-shadow:0 12px 28px rgba(36,75,90,.08);
-    }
-
-    .icon{
-      width:48px;
-      height:48px;
-      display:grid;
-      place-items:center;
-      border-radius:16px;
-      background:rgba(247,190,0,.25);
-      color:var(--azul);
-      font-size:1.8rem;
-      margin-bottom:10px;
-      font-weight:900;
-    }
-
-    .soft{
-      background:linear-gradient(135deg,#fff,rgba(240,248,255,.8));
-    }
-
-    .vocab{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:16px;
-      margin-top:18px;
-    }
-
-    .mini-visual{
-      height:120px;
-      border-radius:20px;
-      background:#f7fafb;
-      border:1px dashed #bfd0d6;
-      margin-top:12px;
-      position:relative;
-      display:grid;
-      place-items:center;
-      color:var(--naranja);
-      font-size:3.4rem;
-      font-weight:900;
-    }
-
-    .angle-acute::before,
-    .angle-right::before,
-    .angle-obtuse::before{
-      content:"";
-      position:absolute;
-      width:90px;
-      height:6px;
-      background:var(--azul);
-      left:calc(50% - 20px);
-      top:62px;
-      border-radius:999px;
-      transform-origin:left center;
-    }
-
-    .angle-acute::after,
-    .angle-right::after,
-    .angle-obtuse::after{
-      content:"";
-      position:absolute;
-      width:90px;
-      height:6px;
-      background:var(--naranja);
-      left:calc(50% - 20px);
-      top:62px;
-      border-radius:999px;
-      transform-origin:left center;
-    }
-    .angle-acute::after{transform:rotate(-42deg)}
-    .angle-right::after{transform:rotate(-90deg)}
-    .angle-obtuse::after{transform:rotate(-132deg)}
-
-    .line-demo{
-      height:210px;
-      border-radius:22px;
-      background:#f8fbfc;
-      border:1px solid #dbe4e8;
-      position:relative;
-      margin-top:14px;
-    }
-
-    .parallel-a,.parallel-b,.perp-a,.perp-b{
-      position:absolute;
-      background:var(--azul);
-      border-radius:999px;
-    }
-    .parallel-a{width:260px;height:7px;left:60px;top:60px;background:var(--verde)}
-    .parallel-b{width:260px;height:7px;left:60px;top:130px;background:var(--verde)}
-    .perp-a{width:7px;height:150px;right:180px;top:30px;background:var(--rojo)}
-    .perp-b{width:190px;height:7px;right:88px;top:102px;background:var(--rojo)}
-
-    .explore-area{
-      display:grid;
-      grid-template-columns:1.2fr .8fr;
-      gap:22px;
-      align-items:stretch;
-      margin-top:18px;
-    }
-
-    .room{
-      min-height:380px;
-      border-radius:26px;
-      background:#fff;
-      border:5px solid var(--azul);
-      position:relative;
-      overflow:hidden;
-    }
-
-    .wall-title{
-      position:absolute;
-      top:14px;
-      left:18px;
-      background:var(--azul);
-      color:#fff;
-      padding:8px 12px;
-      border-radius:999px;
-      font-weight:800;
-      font-size:.85rem;
-      z-index:2;
-    }
-
-    .room .desk{
-      position:absolute;
-      width:190px;
-      height:85px;
-      background:rgba(247,190,0,.45);
-      border:4px solid var(--amarillo);
-      border-radius:18px;
-      left:70px;
-      bottom:54px;
-    }
-
-    .room .window{
-      position:absolute;
-      width:170px;
-      height:105px;
-      border:6px solid var(--naranja);
-      border-radius:12px;
-      right:70px;
-      top:70px;
-    }
-
-    .room .window::before{
-      content:"";
-      position:absolute;
-      top:45%;
-      left:0;
-      width:100%;
-      height:5px;
-      background:var(--naranja);
-    }
-
-    .room .window::after{
-      content:"";
-      position:absolute;
-      left:48%;
-      top:0;
-      height:100%;
-      width:5px;
-      background:var(--naranja);
-    }
-
-    .room .floor-a,.room .floor-b{
-      position:absolute;
-      left:42px;
-      width:350px;
-      height:6px;
-      background:var(--verde);
-      border-radius:999px;
-    }
-    .room .floor-a{top:170px}
-    .room .floor-b{top:245px}
-
-    .hotspot{
-      position:absolute;
-      width:40px;
-      height:40px;
-      border-radius:50%;
-      background:var(--naranja);
-      color:#fff;
-      border:4px solid #fff;
-      display:grid;
-      place-items:center;
-      font-weight:900;
-      box-shadow:0 8px 18px rgba(219,96,21,.3);
-      cursor:pointer;
-      z-index:4;
-    }
-    .hotspot:focus{outline:4px solid rgba(247,190,0,.75)}
-    .h1{left:55px;top:155px}
-    .h2{right:228px;top:52px}
-    .h3{right:145px;top:128px}
-    .h4{left:290px;top:222px}
-
-    .feedback-panel{
-      background:linear-gradient(135deg,var(--azul),#356b7b);
-      color:#fff;
-      border-radius:26px;
-      padding:24px;
-      display:flex;
-      flex-direction:column;
-      justify-content:center;
-      border-bottom:8px solid var(--amarillo);
-      min-height:260px;
-    }
-    .feedback-panel h3{color:#fff}
-    .feedback-panel p{color:#eef7fa}
-
-    .activity{
-      margin-top:18px;
-      background:#f8fbfc;
-      border:1px solid #dbe4e8;
-      border-radius:26px;
-      padding:22px;
-    }
-
-    .options{
-      display:grid;
-      grid-template-columns:repeat(2,1fr);
-      gap:12px;
-      margin-top:16px;
-    }
-
-    button.option,button.choice,button.step-btn,button.small-btn{
-      border:none;
-      border-radius:18px;
-      background:#fff;
-      color:var(--azul);
-      border:2px solid rgba(36,75,90,.16);
-      padding:15px 16px;
-      font-family:inherit;
-      font-size:1rem;
-      font-weight:800;
-      cursor:pointer;
-      box-shadow:0 8px 18px rgba(36,75,90,.08);
-      transition:transform .15s ease, background .15s ease, border .15s ease;
-      min-height:54px;
-    }
-
-    button.option:hover,button.choice:hover,button.step-btn:hover,button.small-btn:hover,
-    button.option:focus,button.choice:focus,button.step-btn:focus,button.small-btn:focus{
-      transform:translateY(-1px);
-      outline:none;
-      border-color:var(--naranja);
-    }
-
-    .result{
-      margin-top:16px;
-      padding:16px;
-      border-radius:18px;
-      font-weight:700;
-      display:none;
-    }
-    .result.good{display:block;background:rgba(45,138,87,.12);color:#216642;border:1px solid rgba(45,138,87,.22)}
-    .result.bad{display:block;background:rgba(153,57,33,.10);color:var(--rojo);border:1px solid rgba(153,57,33,.18)}
-    .result.neutral{display:block;background:rgba(247,190,0,.16);color:#715200;border:1px solid rgba(247,190,0,.24)}
-
-    .classification{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:14px;
-      margin-top:16px;
-    }
-
-    .class-card{
-      background:#fff;
-      border:2px solid rgba(36,75,90,.12);
-      border-radius:22px;
-      padding:16px;
-      text-align:center;
-      cursor:pointer;
-      min-height:150px;
-    }
-    .class-card.selected{border-color:var(--naranja);background:rgba(219,96,21,.08)}
-    .class-card .mini-visual{height:80px;margin:8px 0 0}
-
-    .step-list{
-      display:grid;
-      grid-template-columns:repeat(4,1fr);
-      gap:12px;
-      margin-top:16px;
-    }
-    .step-btn.active{background:var(--azul);color:#fff;border-color:var(--azul)}
-
-    .reflection-box{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:16px;
-      margin-top:18px;
-    }
-    .reflection{
-      background:linear-gradient(135deg,#fff,rgba(240,248,255,.9));
-      border:1px solid rgba(36,75,90,.12);
-      border-radius:24px;
-      padding:22px;
-      min-height:190px;
-    }
-    .reflection .line{
-      margin-top:18px;
-      height:12px;
-      border-bottom:3px dashed #c9d8de;
-    }
-
-    .seal{
-      width:190px;
-      height:190px;
-      border-radius:50%;
-      background:radial-gradient(circle,#fff 0 38%,var(--amarillo) 39% 62%,var(--naranja) 63% 100%);
-      border:8px solid var(--azul);
-      display:grid;
-      place-items:center;
-      color:var(--azul);
-      font-size:4rem;
-      font-weight:900;
-      box-shadow:0 18px 40px rgba(36,75,90,.18);
-      margin:auto;
-    }
-
-    .progress{
-      position:absolute;
-      bottom:18px;
-      left:50%;
-      transform:translateX(-50%);
-      display:flex;
-      gap:7px;
-      z-index:10;
-    }
-    .dot{
-      width:10px;
-      height:10px;
-      border-radius:50%;
-      background:rgba(36,75,90,.24);
-    }
-    .dot.active{background:var(--naranja);width:24px;border-radius:999px}
-
-    .arrow{
-      position:absolute;
-      top:50%;
-      transform:translateY(-50%);
-      z-index:20;
-      width:56px;
-      height:86px;
-      border:none;
-      border-radius:22px;
-      background:rgba(255,255,255,.9);
-      color:var(--azul);
-      font-size:3rem;
-      font-weight:900;
-      cursor:pointer;
-      box-shadow:0 12px 28px rgba(36,75,90,.16);
-      display:grid;
-      place-items:center;
-      transition:transform .15s ease, background .15s ease;
-    }
-    .arrow:hover,.arrow:focus{background:var(--amarillo);outline:none;transform:translateY(-50%) scale(1.03)}
-    .arrow.left{left:16px}
-    .arrow.right{right:16px}
-    .arrow[disabled]{opacity:.28;cursor:not-allowed}
-
-    .page-number{
-      position:absolute;
-      right:28px;
-      top:24px;
-      background:rgba(36,75,90,.08);
-      color:var(--azul);
-      padding:7px 12px;
-      border-radius:999px;
-      font-weight:800;
-      font-size:.88rem;
-    }
-
-    .hidden{display:none!important}
-
-    @media (max-width:850px){
-      html,body{overflow:hidden}
-      .slide{padding:16px 54px}
-      .page{
-        height:94vh;
-        padding:22px;
-        border-radius:24px;
-      }
-      .brand{
-        position:relative;
-        top:auto;
-        left:auto;
-        margin-bottom:16px;
-      }
-      h1{font-size:2.35rem}
-      h2{font-size:2rem}
-      .hero-grid,.objectives,.two-col,.three-col,.vocab,.explore-area,.options,.classification,.step-list,.reflection-box{
-        grid-template-columns:1fr;
-      }
-      .hero-art{min-height:250px}
-      .room{min-height:330px}
-      .arrow{width:44px;height:70px;font-size:2.4rem;border-radius:18px}
-      .arrow.left{left:7px}
-      .arrow.right{right:7px}
-      .page-number{right:18px;top:18px}
-    }
-  </style>
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 6px;
+            background-color: #f7be00;
+            transition: width 0.3s ease;
+        }
+    </style>
 </head>
-<body>
-  <main class="app" aria-label="Guía didáctica interactiva de Matemáticas">
-    <button class="arrow left" id="prevBtn" aria-label="Ir a la diapositiva anterior">‹</button>
-    <button class="arrow right" id="nextBtn" aria-label="Ir a la diapositiva siguiente">›</button>
+<body class="text-escolaris-blue">
 
-    <section class="slides" id="slides">
-      <article class="slide">
-        <div class="page">
-          <div class="page-number">1 / 12</div>
-          <div class="hero-grid">
-            <div>
-              <div class="brand"><div class="owl"></div><span>Colegio Escolaris</span></div>
-              <span class="lesson-tag">Matemáticas · 4° primaria · Lección 1</span>
-              <h1>Ángulos y tipos de rectas</h1>
-              <p class="lead">Hoy aprenderás a reconocer ángulos y rectas en objetos que puedes encontrar en casa, en la escuela y en tu comunidad.</p>
-            </div>
-            <div class="hero-art" aria-hidden="true">
-              <div class="big-protractor">
-                <span class="ray-one"></span>
-                <span class="ray-two"></span>
-              </div>
-            </div>
-          </div>
+    <div id="presentation-container">
+        
+        <!-- Navigation Buttons -->
+        <button id="prev-btn" class="nav-arrow shadow-md hidden" onclick="prevSlide()" aria-label="Diapositiva anterior">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button id="next-btn" class="nav-arrow shadow-md" onclick="nextSlide()" aria-label="Siguiente diapositiva">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+
+        <!-- Progress Indicator -->
+        <div class="absolute top-4 left-0 right-0 flex justify-center z-40 gap-1 px-16" id="progress-dots">
+            <!-- Dots generated by JS -->
         </div>
-      </article>
 
-      <article class="slide">
-        <div class="page">
-          <div class="page-number">2 / 12</div>
-          <div class="brand"><div class="owl"></div><span>Objetivos de aprendizaje</span></div>
-          <span class="lesson-tag">Al terminar esta guía podrás...</span>
-          <h2>¿Qué aprenderás?</h2>
-          <div class="objectives">
-            <div class="card soft"><div class="icon">∠</div><h3>Clasificar ángulos</h3><p>Reconocer ángulos agudos, rectos y obtusos.</p></div>
-            <div class="card soft"><div class="icon">📐</div><h3>Medir ángulos</h3><p>Comprender que los ángulos se miden en grados.</p></div>
-            <div class="card soft"><div class="icon">∥</div><h3>Identificar rectas</h3><p>Distinguir rectas paralelas y perpendiculares en el entorno.</p></div>
-          </div>
+        <!-- 1. Portada -->
+        <div class="slide active items-center justify-center bg-escolaris-bg" id="slide-1">
+            <div class="bg-white p-8 rounded-2xl shadow-xl max-w-2xl text-center border-t-8 border-escolaris-orange">
+                <span class="inline-block px-4 py-1 bg-escolaris-yellow text-escolaris-blue font-bold rounded-full text-sm mb-4">Matemáticas • 4° Primaria • Lección 1</span>
+                <h1 class="text-4xl md:text-5xl font-bold text-escolaris-blue mb-6">Ángulos y Tipos de Rectas</h1>
+                <div class="flex justify-center mb-6">
+                    <svg class="w-32 h-32 text-escolaris-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 3v18h18"/>
+                        <path d="M18 9l-5 5-4-4-6 6"/>
+                        <path d="M12 4h6v6"/>
+                    </svg>
+                </div>
+                <p class="text-lg text-gray-600 mb-6">¡Descubramos cómo se construyen las formas de nuestro mundo!</p>
+                <button onclick="nextSlide()" class="tap-btn bg-escolaris-orange text-white px-8 py-3 rounded-full font-bold text-lg shadow-lg hover:bg-orange-600">
+                    Comenzar Aventura
+                </button>
+            </div>
         </div>
-      </article>
 
-      <article class="slide">
-        <div class="page">
-          <div class="page-number">3 / 12</div>
-          <div class="brand"><div class="owl"></div><span>Antes de empezar</span></div>
-          <span class="lesson-tag">Activación de conocimientos previos</span>
-          <h2>Observa y piensa</h2>
-          <p class="lead">Antes de estudiar, mira a tu alrededor. La matemática también está en los objetos cotidianos.</p>
-          <div class="three-col">
-            <div class="card"><div class="icon">🚪</div><h3>Puertas</h3><p>¿Qué forma tienen sus esquinas?</p></div>
-            <div class="card"><div class="icon">🪟</div><h3>Ventanas</h3><p>¿Sus lados se cruzan o van en la misma dirección?</p></div>
-            <div class="card"><div class="icon">📘</div><h3>Cuadernos</h3><p>¿Puedes encontrar ángulos rectos?</p></div>
-          </div>
+        <!-- 2. Objetivos -->
+        <div class="slide bg-white" id="slide-2">
+            <h2 class="text-3xl font-bold text-escolaris-blue mb-8 text-center pt-8">¿Qué aprenderemos hoy?</h2>
+            <div class="flex flex-col gap-6 max-w-2xl mx-auto w-full mt-4">
+                <div class="flex items-center gap-4 bg-escolaris-bg p-4 rounded-xl border-l-4 border-escolaris-orange shadow-sm">
+                    <div class="bg-escolaris-orange p-2 rounded-full text-white">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                    </div>
+                    <p class="text-xl">Identificar las diferencias entre rectas paralelas, perpendiculares y secantes.</p>
+                </div>
+                <div class="flex items-center gap-4 bg-escolaris-bg p-4 rounded-xl border-l-4 border-escolaris-yellow shadow-sm">
+                    <div class="bg-escolaris-yellow p-2 rounded-full text-escolaris-blue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                    </div>
+                    <p class="text-xl">Reconocer los tipos de ángulos: agudo, recto, obtuso y llano.</p>
+                </div>
+            </div>
+            <img src="https://placehold.co/400x200/f0f8ff/244b5a?text=Ilustración+de+Niños+Estudiando" alt="Niños estudiando" class="mx-auto mt-auto rounded-lg hidden md:block opacity-50">
         </div>
-      </article>
 
-      <article class="slide">
-        <div class="page">
-          <div class="page-number">4 / 12</div>
-          <div class="brand"><div class="owl"></div><span>Palabras clave</span></div>
-          <span class="lesson-tag">Conceptos esenciales</span>
-          <h2>Primero, tres ideas importantes</h2>
-          <div class="vocab">
-            <div class="card">
-              <h3>Ángulo agudo</h3>
-              <p>Mide menos de 90°.</p>
-              <div class="mini-visual angle-acute"></div>
+        <!-- 3. Activación -->
+        <div class="slide items-center justify-center" id="slide-3">
+            <div class="text-center w-full max-w-3xl">
+                <h2 class="text-3xl font-bold text-escolaris-orange mb-6">Pensemos un momento... 🤔</h2>
+                <p class="text-2xl mb-8">¿Te has fijado en cómo se cruzan las calles en tu ciudad, o en la forma que hacen las manecillas del reloj?</p>
+                
+                <div class="grid grid-cols-2 gap-8 mt-8">
+                    <div class="bg-escolaris-bg p-6 rounded-2xl shadow-md border-2 border-transparent hover:border-escolaris-blue transition-colors">
+                        <svg class="w-20 h-20 mx-auto text-escolaris-blue mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>
+                        <p class="font-bold text-lg">Las calles son líneas</p>
+                    </div>
+                    <div class="bg-escolaris-bg p-6 rounded-2xl shadow-md border-2 border-transparent hover:border-escolaris-blue transition-colors">
+                        <svg class="w-20 h-20 mx-auto text-escolaris-orange mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <p class="font-bold text-lg">El reloj forma ángulos</p>
+                    </div>
+                </div>
             </div>
-            <div class="card">
-              <h3>Ángulo recto</h3>
-              <p>Mide exactamente 90°.</p>
-              <div class="mini-visual angle-right"></div>
-            </div>
-            <div class="card">
-              <h3>Ángulo obtuso</h3>
-              <p>Mide más de 90° y menos de 180°.</p>
-              <div class="mini-visual angle-obtuse"></div>
-            </div>
-          </div>
         </div>
-      </article>
 
-      <article class="slide">
-        <div class="page">
-          <div class="page-number">5 / 12</div>
-          <div class="brand"><div class="owl"></div><span>Contenido principal</span></div>
-          <span class="lesson-tag">Ángulos</span>
-          <h2>¿Qué es un ángulo?</h2>
-          <div class="two-col">
-            <div class="card soft">
-              <h3>Idea clave</h3>
-              <p>Un ángulo se forma cuando dos líneas o rayos se unen en un mismo punto. Ese punto se llama vértice.</p>
-              <p style="margin-top:10px">Los ángulos se pueden comparar y medir usando grados.</p>
+        <!-- 4. Palabras Clave -->
+        <div class="slide" id="slide-4">
+            <h2 class="text-3xl font-bold text-escolaris-blue text-center mt-6 mb-10">Palabras Clave 🗝️</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 h-full content-center max-w-5xl mx-auto w-full">
+                
+                <div class="bg-white border-2 border-escolaris-yellow rounded-2xl p-6 text-center shadow-lg relative">
+                    <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-escolaris-yellow text-escolaris-blue font-bold px-4 py-1 rounded-full text-lg">Vértice</div>
+                    <svg class="w-16 h-16 mx-auto mt-4 mb-4 text-escolaris-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L22 22H2L12 2Z"/><circle cx="12" cy="4" r="3" fill="#db6015"/></svg>
+                    <p class="text-gray-700">El punto exacto donde dos líneas se encuentran o se cruzan.</p>
+                </div>
+
+                <div class="bg-white border-2 border-escolaris-orange rounded-2xl p-6 text-center shadow-lg relative">
+                    <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-escolaris-orange text-white font-bold px-4 py-1 rounded-full text-lg">Grados (°)</div>
+                    <svg class="w-16 h-16 mx-auto mt-4 mb-4 text-escolaris-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2v10l5 5"/></svg>
+                    <p class="text-gray-700">La medida que usamos para saber qué tan abierto o cerrado está un ángulo.</p>
+                </div>
+
+                <div class="bg-white border-2 border-escolaris-red rounded-2xl p-6 text-center shadow-lg relative">
+                    <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-escolaris-red text-white font-bold px-4 py-1 rounded-full text-lg">Intersección</div>
+                    <svg class="w-16 h-16 mx-auto mt-4 mb-4 text-escolaris-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M4 20L20 4"/></svg>
+                    <p class="text-gray-700">El cruce entre dos o más líneas en un mismo lugar.</p>
+                </div>
             </div>
-            <div class="card">
-              <h3>Ejemplo visual</h3>
-              <div class="mini-visual angle-right"></div>
-              <p style="margin-top:10px">La esquina de una hoja o de una mesa suele formar un ángulo recto.</p>
-            </div>
-          </div>
         </div>
-      </article>
 
-      <article class="slide">
-        <div class="page">
-          <div class="page-number">6 / 12</div>
-          <div class="brand"><div class="owl"></div><span>Contenido principal</span></div>
-          <span class="lesson-tag">Tipos de rectas</span>
-          <h2>Rectas paralelas y perpendiculares</h2>
-          <div class="two-col">
-            <div class="card soft">
-              <h3>Rectas paralelas</h3>
-              <p>Van en la misma dirección y no se cruzan, aunque se alarguen.</p>
-              <h3 style="margin-top:18px">Rectas perpendiculares</h3>
-              <p>Se cruzan formando un ángulo recto de 90°.</p>
+        <!-- 5. Contenido: Rectas -->
+        <div class="slide" id="slide-5">
+            <h2 class="text-3xl font-bold text-escolaris-blue text-center mt-4 mb-8">Tipos de Rectas 📏</h2>
+            <div class="flex flex-col md:flex-row gap-4 h-full px-8">
+                
+                <div class="flex-1 bg-escolaris-bg rounded-xl p-4 flex flex-col items-center justify-center text-center">
+                    <h3 class="font-bold text-xl text-escolaris-orange mb-2">Paralelas</h3>
+                    <!-- SVG Paralelas -->
+                    <svg class="w-24 h-24 mb-3" viewBox="0 0 100 100" stroke="#db6015" stroke-width="8" stroke-linecap="round"><line x1="10" y1="35" x2="90" y2="35"/><line x1="10" y1="65" x2="90" y2="65"/></svg>
+                    <p class="text-sm">Nunca se cruzan, no importa qué tanto se alarguen. ¡Como las vías del tren!</p>
+                </div>
+
+                <div class="flex-1 bg-escolaris-bg rounded-xl p-4 flex flex-col items-center justify-center text-center">
+                    <h3 class="font-bold text-xl text-escolaris-blue mb-2">Perpendiculares</h3>
+                    <!-- SVG Perpendiculares -->
+                    <svg class="w-24 h-24 mb-3" viewBox="0 0 100 100" stroke="#244b5a" stroke-width="8" stroke-linecap="round"><line x1="50" y1="10" x2="50" y2="90"/><line x1="10" y1="50" x2="90" y2="50"/><rect x="50" y="35" width="15" height="15" fill="none" stroke="#244b5a" stroke-width="3"/></svg>
+                    <p class="text-sm">Se cruzan formando una cruz perfecta. Forman 4 ángulos iguales de 90°.</p>
+                </div>
+
+                <div class="flex-1 bg-escolaris-bg rounded-xl p-4 flex flex-col items-center justify-center text-center">
+                    <h3 class="font-bold text-xl text-escolaris-red mb-2">Secantes</h3>
+                    <!-- SVG Secantes -->
+                    <svg class="w-24 h-24 mb-3" viewBox="0 0 100 100" stroke="#993921" stroke-width="8" stroke-linecap="round"><line x1="20" y1="10" x2="80" y2="90"/><line x1="10" y1="70" x2="90" y2="30"/></svg>
+                    <p class="text-sm">Se cruzan en un punto, pero están inclinadas. No forman una cruz perfecta.</p>
+                </div>
+
             </div>
-            <div class="card">
-              <h3>Mira el esquema</h3>
-              <div class="line-demo">
-                <span class="parallel-a"></span>
-                <span class="parallel-b"></span>
-                <span class="perp-a"></span>
-                <span class="perp-b"></span>
-              </div>
-            </div>
-          </div>
         </div>
-      </article>
 
-      <article class="slide">
-        <div class="page">
-          <div class="page-number">7 / 12</div>
-          <div class="brand"><div class="owl"></div><span>Exploración visual</span></div>
-          <span class="lesson-tag">Haz clic para explorar</span>
-          <h2>Encuentra ángulos y rectas en una habitación</h2>
-          <div class="explore-area">
-            <div class="room" aria-label="Habitación con puntos interactivos">
-              <div class="wall-title">Toca los puntos naranjas</div>
-              <div class="desk"></div>
-              <div class="window"></div>
-              <span class="floor-a"></span>
-              <span class="floor-b"></span>
-              <button class="hotspot h1" data-explore="La esquina del piso forma un ángulo recto: mide 90°." aria-label="Explorar esquina del piso">1</button>
-              <button class="hotspot h2" data-explore="La ventana tiene lados perpendiculares: se cruzan formando ángulos rectos." aria-label="Explorar ventana">2</button>
-              <button class="hotspot h3" data-explore="Los lados opuestos de la ventana son paralelos: no se cruzan." aria-label="Explorar lados de ventana">3</button>
-              <button class="hotspot h4" data-explore="Las líneas verdes del piso son paralelas: mantienen la misma dirección." aria-label="Explorar líneas del piso">4</button>
+        <!-- 6. Contenido: Ángulos -->
+        <div class="slide" id="slide-6">
+            <h2 class="text-3xl font-bold text-escolaris-blue text-center mt-4 mb-6">Tipos de Ángulos 📐</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 px-8 mt-4">
+                
+                <!-- Agudo -->
+                <div class="bg-white border-b-4 border-escolaris-yellow p-4 rounded-lg shadow text-center">
+                    <h3 class="font-bold text-lg mb-2">Agudo</h3>
+                    <svg class="w-full h-24" viewBox="0 0 100 100" fill="none" stroke="#244b5a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M80 80 L20 80 L50 30" />
+                        <path d="M40 80 A20 20 0 0 1 45 65" stroke="#f7be00" stroke-width="4"/>
+                    </svg>
+                    <p class="text-sm text-gray-600 mt-2 font-bold">Menos de 90°</p>
+                    <p class="text-xs text-gray-500">Cerradito</p>
+                </div>
+
+                <!-- Recto -->
+                <div class="bg-white border-b-4 border-escolaris-orange p-4 rounded-lg shadow text-center">
+                    <h3 class="font-bold text-lg mb-2">Recto</h3>
+                    <svg class="w-full h-24" viewBox="0 0 100 100" fill="none" stroke="#244b5a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M80 80 L30 80 L30 30" />
+                        <rect x="30" y="60" width="20" height="20" stroke="#db6015" stroke-width="4"/>
+                    </svg>
+                    <p class="text-sm text-gray-600 mt-2 font-bold">Exactamente 90°</p>
+                    <p class="text-xs text-gray-500">Esquina perfecta</p>
+                </div>
+
+                <!-- Obtuso -->
+                <div class="bg-white border-b-4 border-escolaris-red p-4 rounded-lg shadow text-center">
+                    <h3 class="font-bold text-lg mb-2">Obtuso</h3>
+                    <svg class="w-full h-24" viewBox="0 0 100 100" fill="none" stroke="#244b5a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M80 80 L50 80 L10 40" />
+                        <path d="M65 80 A20 20 0 0 1 30 60" stroke="#993921" stroke-width="4"/>
+                    </svg>
+                    <p class="text-sm text-gray-600 mt-2 font-bold">Más de 90°</p>
+                    <p class="text-xs text-gray-500">Muy abierto</p>
+                </div>
+
+                <!-- Llano -->
+                <div class="bg-white border-b-4 border-escolaris-blue p-4 rounded-lg shadow text-center">
+                    <h3 class="font-bold text-lg mb-2">Llano</h3>
+                    <svg class="w-full h-24" viewBox="0 0 100 100" fill="none" stroke="#244b5a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 80 L90 80" />
+                        <path d="M70 80 A20 20 0 0 0 30 80" stroke="#244b5a" stroke-width="4"/>
+                        <circle cx="50" cy="80" r="4" fill="#244b5a"/>
+                    </svg>
+                    <p class="text-sm text-gray-600 mt-2 font-bold">Exactamente 180°</p>
+                    <p class="text-xs text-gray-500">Totalmente plano</p>
+                </div>
             </div>
-            <div class="feedback-panel">
-              <h3>Explora la imagen</h3>
-              <p id="exploreText">Toca un punto naranja para descubrir una explicación.</p>
-            </div>
-          </div>
         </div>
-      </article>
 
-      <article class="slide">
-        <div class="page">
-          <div class="page-number">8 / 12</div>
-          <div class="brand"><div class="owl"></div><span>Actividad de comprensión</span></div>
-          <span class="lesson-tag">Elige la respuesta correcta</span>
-          <h2>Pregunta 1</h2>
-          <div class="activity">
-            <h3>Un ángulo que mide exactamente 90° se llama...</h3>
-            <div class="options">
-              <button class="option" data-answer="bad" data-feedback="No exactamente. Un ángulo agudo mide menos de 90°. Intenta nuevamente.">Ángulo agudo</button>
-              <button class="option" data-answer="good" data-feedback="Correcto. Un ángulo recto mide exactamente 90°.">Ángulo recto</button>
-              <button class="option" data-answer="bad" data-feedback="No exactamente. Un ángulo obtuso mide más de 90° y menos de 180°. Intenta nuevamente.">Ángulo obtuso</button>
-              <button class="option" data-answer="bad" data-feedback="No. Las rectas paralelas son líneas que no se cruzan; no son un tipo de ángulo.">Rectas paralelas</button>
+        <!-- 7. Exploración Visual -->
+        <div class="slide" id="slide-7">
+            <h2 class="text-2xl font-bold text-escolaris-blue text-center mt-2">Exploración: La Ciudad de las Líneas 🏙️</h2>
+            <p class="text-center text-gray-600 mb-4">Haz clic en los puntos parpadeantes para descubrir qué son.</p>
+            
+            <div class="relative w-full max-w-2xl mx-auto h-80 bg-escolaris-bg rounded-xl border-4 border-escolaris-blue overflow-hidden shadow-inner">
+                <!-- Dibujo de calles (CSS/SVG) -->
+                <!-- Calle Horizontal -->
+                <div class="absolute top-1/2 left-0 w-full h-16 bg-gray-600 transform -translate-y-1/2 flex flex-col justify-center gap-1 z-0">
+                    <div class="w-full h-1 bg-white border-dashed"></div>
+                </div>
+                <!-- Calle Vertical (Perpendicular) -->
+                <div class="absolute left-1/3 top-0 h-full w-16 bg-gray-600 flex justify-center gap-1 z-0">
+                     <div class="h-full w-1 bg-white border-dashed"></div>
+                </div>
+                <!-- Calle Diagonal (Secante) -->
+                <div class="absolute left-1/2 top-0 h-full w-12 bg-gray-500 transform rotate-45 flex justify-center z-0 origin-bottom"></div>
+
+                <!-- Vías de tren (Paralelas) -->
+                <div class="absolute bottom-4 right-4 w-40 h-10 border-t-4 border-b-4 border-escolaris-orange flex justify-around">
+                    <div class="h-full w-1 bg-escolaris-orange"></div>
+                    <div class="h-full w-1 bg-escolaris-orange"></div>
+                    <div class="h-full w-1 bg-escolaris-orange"></div>
+                    <div class="h-full w-1 bg-escolaris-orange"></div>
+                </div>
+
+                <!-- Interactive Hotspots -->
+                <button class="absolute top-[48%] left-[33%] w-8 h-8 bg-escolaris-yellow rounded-full animate-pulse-glow z-10 tap-btn transform -translate-x-1/2 -translate-y-1/2 border-2 border-white shadow-lg" onclick="showExplorationInfo('¡Rectas Perpendiculares!', 'Estas dos calles forman una cruz perfecta. Sus esquinas son ángulos rectos (90°).')"></button>
+                
+                <button class="absolute bottom-[30px] right-[80px] w-8 h-8 bg-escolaris-orange rounded-full animate-pulse-glow z-10 tap-btn border-2 border-white shadow-lg" onclick="showExplorationInfo('¡Rectas Paralelas!', 'Las vías del tren nunca se cruzan. Mantienen siempre la misma distancia.')"></button>
+
+                <button class="absolute top-[60%] left-[65%] w-8 h-8 bg-escolaris-red rounded-full animate-pulse-glow z-10 tap-btn border-2 border-white shadow-lg" onclick="showExplorationInfo('¡Rectas Secantes!', 'Esta calle diagonal cruza a la calle principal, pero sin formar una cruz perfecta.')"></button>
+
+                <!-- Tooltip Modal for Exploration -->
+                <div id="exploration-modal" class="hidden absolute inset-0 bg-black bg-opacity-50 z-20 flex justify-center items-center backdrop-blur-sm p-4">
+                    <div class="bg-white p-6 rounded-xl shadow-2xl max-w-sm text-center">
+                        <h3 id="exp-title" class="text-2xl font-bold text-escolaris-blue mb-2">Título</h3>
+                        <p id="exp-desc" class="text-gray-700 mb-6">Descripción</p>
+                        <button onclick="closeExplorationInfo()" class="bg-escolaris-orange text-white px-6 py-2 rounded-full font-bold tap-btn">¡Entendido!</button>
+                    </div>
+                </div>
             </div>
-            <div class="result" id="q1Result"></div>
-          </div>
         </div>
-      </article>
 
-      <article class="slide">
-        <div class="page">
-          <div class="page-number">9 / 12</div>
-          <div class="brand"><div class="owl"></div><span>Juego educativo</span></div>
-          <span class="lesson-tag">Clasifica el ángulo</span>
-          <h2>¿Qué tipo de ángulo es?</h2>
-          <p>Observa la imagen y toca la opción correcta.</p>
-          <div class="activity">
-            <div class="mini-visual angle-obtuse" style="height:150px"></div>
-            <div class="classification">
-              <button class="choice" data-game="bad" data-feedback="Revisa otra vez. Este ángulo es mayor que 90°, por eso no es agudo.">Agudo</button>
-              <button class="choice" data-game="bad" data-feedback="Casi. Un ángulo recto mide exactamente 90°. Este está más abierto.">Recto</button>
-              <button class="choice" data-game="good" data-feedback="Correcto. Es un ángulo obtuso porque mide más de 90° y menos de 180°.">Obtuso</button>
+        <!-- 8. Actividad de Comprensión -->
+        <div class="slide" id="slide-8">
+            <h2 class="text-3xl font-bold text-escolaris-blue text-center mt-6 mb-2">Comprueba tu conocimiento 🧠</h2>
+            <p class="text-center text-lg mb-8">Toca la imagen que representa un <b>Ángulo Obtuso</b> (más de 90°).</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 px-10">
+                <!-- Opcion A (Incorrecta - Agudo) -->
+                <button onclick="handleQuizAnswer(this, false, 'Este es un ángulo <b>agudo</b> (cerrado, menos de 90°). ¡Inténtalo de nuevo!')" class="tap-btn bg-white border-4 border-escolaris-bg p-6 rounded-2xl shadow hover:border-escolaris-blue flex justify-center items-center h-48">
+                    <svg class="w-32 h-32" viewBox="0 0 100 100" fill="none" stroke="#244b5a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M80 80 L20 80 L40 20" /></svg>
+                </button>
+
+                <!-- Opcion B (Incorrecta - Recto) -->
+                <button onclick="handleQuizAnswer(this, false, 'Este es un ángulo <b>recto</b> (forma una esquina perfecta de 90°). ¡Inténtalo de nuevo!')" class="tap-btn bg-white border-4 border-escolaris-bg p-6 rounded-2xl shadow hover:border-escolaris-blue flex justify-center items-center h-48">
+                    <svg class="w-32 h-32" viewBox="0 0 100 100" fill="none" stroke="#244b5a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M80 80 L20 80 L20 20" /><rect x="20" y="60" width="20" height="20" stroke="#db6015" stroke-width="4"/></svg>
+                </button>
+
+                <!-- Opcion C (Correcta - Obtuso) -->
+                <button onclick="handleQuizAnswer(this, true, '¡Excelente! Un ángulo obtuso es más abierto que un ángulo recto, mide más de 90°.')" class="tap-btn bg-white border-4 border-escolaris-bg p-6 rounded-2xl shadow hover:border-escolaris-blue flex justify-center items-center h-48">
+                    <svg class="w-32 h-32" viewBox="0 0 100 100" fill="none" stroke="#244b5a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M90 80 L40 80 L10 30" /></svg>
+                </button>
             </div>
-            <div class="result" id="gameResult"></div>
-          </div>
-        </div>
-      </article>
 
-      <article class="slide">
-        <div class="page">
-          <div class="page-number">10 / 12</div>
-          <div class="brand"><div class="owl"></div><span>Aplicación práctica</span></div>
-          <span class="lesson-tag">Situación cotidiana</span>
-          <h2>Diseña un plano sencillo</h2>
-          <div class="two-col">
-            <div class="card soft">
-              <h3>Reto</h3>
-              <p>Dibuja una habitación, patio o aula. Luego identifica:</p>
-              <p style="margin-top:10px">1 ángulo recto, 1 ángulo agudo, 1 ángulo obtuso, 2 rectas paralelas y 2 rectas perpendiculares.</p>
+            <!-- Modal Feedback -->
+            <div id="quiz-feedback-1" class="feedback-overlay">
+                <div class="bg-white p-8 rounded-2xl shadow-2xl max-w-md border-t-8 border-escolaris-blue">
+                    <div id="qf1-icon" class="mb-4 flex justify-center"></div>
+                    <h3 id="qf1-title" class="text-3xl font-bold mb-4">Feedback</h3>
+                    <p id="qf1-msg" class="text-lg text-gray-700 mb-8">Message</p>
+                    <button id="qf1-btn" class="tap-btn bg-escolaris-blue text-white px-8 py-3 rounded-full font-bold text-lg w-full">Botón</button>
+                </div>
             </div>
-            <div class="activity">
-              <h3>¿Por dónde empezarías?</h3>
-              <div class="options">
-                <button class="option app-option" data-feedback="Buena elección. Observar objetos reales ayuda a encontrar ángulos y rectas con más facilidad.">Miraría objetos de mi casa</button>
-                <button class="option app-option" data-feedback="También funciona. Un plano simple permite representar líneas, esquinas y formas geométricas.">Dibujaría primero el plano</button>
-                <button class="option app-option" data-feedback="Puede ayudar, pero conviene observar primero el dibujo para saber qué vas a medir.">Tomaría el transportador</button>
-                <button class="option app-option" data-feedback="Mejor intenta empezar con objetos o dibujos. La memoria sola puede confundirte.">Lo haría solo de memoria</button>
-              </div>
-              <div class="result neutral" id="appResult">Toca una opción para recibir orientación.</div>
+        </div>
+
+        <!-- 9. Juego Educativo -->
+        <div class="slide" id="slide-9">
+            <h2 class="text-3xl font-bold text-escolaris-blue text-center mt-6 mb-2">Clasificador Rápido ⚡</h2>
+            <p class="text-center text-lg mb-6">Selecciona el recuadro que muestra <b>rectas paralelas</b>.</p>
+
+            <div class="grid grid-cols-2 gap-4 max-w-2xl mx-auto px-4">
+                <!-- Op 1 (Secantes) -->
+                <div onclick="handleGameAnswer(this, false, '¡Ups! Esas son rectas secantes porque se cruzan pero no forman una cruz perfecta.')" class="tap-btn bg-white border-2 border-gray-200 rounded-xl h-36 flex justify-center items-center shadow-sm">
+                     <svg class="w-20 h-20" viewBox="0 0 100 100" stroke="#993921" stroke-width="6" stroke-linecap="round"><line x1="10" y1="10" x2="90" y2="90"/><line x1="20" y1="80" x2="80" y2="20"/></svg>
+                </div>
+                <!-- Op 2 (Perpendiculares) -->
+                <div onclick="handleGameAnswer(this, false, '¡Cuidado! Esas son perpendiculares porque forman una cruz perfecta.')" class="tap-btn bg-white border-2 border-gray-200 rounded-xl h-36 flex justify-center items-center shadow-sm">
+                     <svg class="w-20 h-20" viewBox="0 0 100 100" stroke="#244b5a" stroke-width="6" stroke-linecap="round"><line x1="50" y1="10" x2="50" y2="90"/><line x1="10" y1="50" x2="90" y2="50"/></svg>
+                </div>
+                <!-- Op 3 (Paralelas - Correcta) -->
+                <div onclick="handleGameAnswer(this, true, '¡Correcto! Las rectas paralelas mantienen siempre la misma distancia y nunca se tocan.')" class="tap-btn bg-white border-2 border-gray-200 rounded-xl h-36 flex justify-center items-center shadow-sm">
+                     <svg class="w-20 h-20" viewBox="0 0 100 100" stroke="#db6015" stroke-width="6" stroke-linecap="round"><line x1="10" y1="30" x2="90" y2="30"/><line x1="10" y1="70" x2="90" y2="70"/></svg>
+                </div>
+                <!-- Op 4 (Curvas - Trampa) -->
+                <div onclick="handleGameAnswer(this, false, '¡Atención! Esas son líneas curvas, hoy estamos buscando rectas (líneas derechas).')" class="tap-btn bg-white border-2 border-gray-200 rounded-xl h-36 flex justify-center items-center shadow-sm">
+                     <svg class="w-20 h-20" viewBox="0 0 100 100" fill="none" stroke="#f7be00" stroke-width="6" stroke-linecap="round"><path d="M10 50 Q 50 10, 90 50"/></svg>
+                </div>
             </div>
-          </div>
-        </div>
-      </article>
 
-      <article class="slide">
-        <div class="page">
-          <div class="page-number">11 / 12</div>
-          <div class="brand"><div class="owl"></div><span>Repaso final</span></div>
-          <span class="lesson-tag">Responde y corrige</span>
-          <h2>Repasemos lo aprendido</h2>
-          <div class="activity">
-            <h3 id="reviewQuestion">Pregunta</h3>
-            <div class="options" id="reviewOptions"></div>
-            <div class="result" id="reviewResult"></div>
-            <button class="small-btn" id="nextReview" style="margin-top:14px;background:var(--azul);color:#fff">Otra pregunta</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="slide">
-        <div class="page">
-          <div class="page-number">12 / 12</div>
-          <div class="brand"><div class="owl"></div><span>Cierre y reconocimiento</span></div>
-          <span class="lesson-tag">Metacognición</span>
-          <h2>¿Qué aprendí hoy?</h2>
-          <div class="reflection-box">
-            <div class="reflection"><h3>Aprendí que...</h3><div class="line"></div><div class="line"></div><div class="line"></div></div>
-            <div class="reflection"><h3>Lo más importante fue...</h3><div class="line"></div><div class="line"></div><div class="line"></div></div>
-            <div class="reflection"><h3>Ahora puedo...</h3><div class="line"></div><div class="line"></div><div class="line"></div></div>
-          </div>
-          <div style="display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;align-items:center;margin-top:22px">
-            <div class="seal">✓</div>
-            <div>
-              <h2 style="margin-bottom:10px">¡Buen trabajo!</h2>
-              <p class="lead">Completaste la guía de la Lección 1. Ya puedes reconocer ángulos y tipos de rectas en tu entorno.</p>
+             <!-- Modal Feedback -->
+             <div id="game-feedback" class="feedback-overlay">
+                <div class="bg-white p-8 rounded-2xl shadow-2xl max-w-md border-t-8 border-escolaris-orange text-center">
+                    <h3 id="gf-title" class="text-3xl font-bold mb-4">Feedback</h3>
+                    <p id="gf-msg" class="text-lg text-gray-700 mb-8">Message</p>
+                    <button id="gf-btn" class="tap-btn bg-escolaris-orange text-white px-8 py-3 rounded-full font-bold text-lg w-full">Botón</button>
+                </div>
             </div>
-          </div>
         </div>
-      </article>
-    </section>
 
-    <div class="progress" id="progress" aria-hidden="true"></div>
-  </main>
+        <!-- 10. Aplicación Práctica -->
+        <div class="slide" id="slide-10">
+            <h2 class="text-3xl font-bold text-escolaris-blue text-center mt-6 mb-8">En la vida real 🌍</h2>
+            <div class="flex flex-col items-center max-w-3xl mx-auto w-full text-center">
+                <div class="bg-escolaris-bg p-8 rounded-2xl border-2 border-escolaris-blue w-full mb-8">
+                    <p class="text-xl mb-4">Estás usando tu computadora portátil. La abres un poco para poder leer mejor, pero no la abres completamente.</p>
+                    <p class="font-bold text-2xl text-escolaris-orange">¿Qué tipo de ángulo forma la pantalla con el teclado?</p>
+                </div>
 
-  <script>
-    const slides = document.getElementById('slides');
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const progress = document.getElementById('progress');
-    const total = document.querySelectorAll('.slide').length;
-    let current = 0;
+                <div class="flex flex-wrap justify-center gap-4 w-full">
+                    <button onclick="showSimpleAlert('¡Correcto! Es un ángulo obtuso porque la pantalla se abre más de 90 grados para que sea cómodo mirar.', true)" class="tap-btn bg-white border-2 border-escolaris-blue text-escolaris-blue font-bold px-8 py-4 rounded-xl text-lg hover:bg-escolaris-blue hover:text-white transition-colors w-full md:w-auto">Ángulo Obtuso</button>
+                    
+                    <button onclick="showSimpleAlert('Piénsalo bien. Si fuera llano, la pantalla estaría totalmente plana (acostada) a 180°.', false)" class="tap-btn bg-white border-2 border-escolaris-blue text-escolaris-blue font-bold px-8 py-4 rounded-xl text-lg hover:bg-escolaris-blue hover:text-white transition-colors w-full md:w-auto">Ángulo Llano</button>
+                    
+                    <button onclick="showSimpleAlert('Recuerda que si fuera agudo (cerradito), apenas podrías ver la pantalla.', false)" class="tap-btn bg-white border-2 border-escolaris-blue text-escolaris-blue font-bold px-8 py-4 rounded-xl text-lg hover:bg-escolaris-blue hover:text-white transition-colors w-full md:w-auto">Ángulo Agudo</button>
+                </div>
+            </div>
 
-    function buildDots(){
-      progress.innerHTML = '';
-      for(let i=0;i<total;i++){
-        const dot = document.createElement('span');
-        dot.className = 'dot' + (i===0 ? ' active' : '');
-        progress.appendChild(dot);
-      }
-    }
+            <!-- Reusable Simple Modal -->
+            <div id="simple-alert" class="feedback-overlay">
+                <div class="bg-white p-6 rounded-xl shadow-xl max-w-sm text-center border-2 border-escolaris-blue">
+                    <p id="sa-msg" class="text-xl text-escolaris-blue mb-6">Mensaje</p>
+                    <button onclick="closeSimpleAlert()" class="bg-escolaris-yellow text-escolaris-blue px-6 py-2 rounded-full font-bold tap-btn">Cerrar</button>
+                </div>
+            </div>
+        </div>
 
-    function updateSlide(){
-      slides.style.transform = `translateX(-${current * 100}%)`;
-      prevBtn.disabled = current === 0;
-      nextBtn.disabled = current === total - 1;
-      document.querySelectorAll('.dot').forEach((dot,index)=>{
-        dot.classList.toggle('active', index === current);
-      });
-    }
+        <!-- 11. Repaso Final -->
+        <div class="slide" id="slide-11">
+            <h2 class="text-3xl font-bold text-escolaris-blue text-center mt-4 mb-6">Reto Final 🏆</h2>
+            
+            <div class="max-w-2xl mx-auto w-full bg-white shadow-md rounded-xl p-6 border-l-8 border-escolaris-orange">
+                <p class="text-xl font-bold mb-4">1. Dos líneas que se cruzan y forman cuatro esquinas perfectas (90°) se llaman:</p>
+                <div class="flex flex-col gap-3">
+                    <button class="tap-btn bg-escolaris-bg text-left p-3 rounded-lg border hover:border-escolaris-orange" onclick="handleFinalReview(this, false)">A. Rectas Secantes</button>
+                    <button class="tap-btn bg-escolaris-bg text-left p-3 rounded-lg border hover:border-escolaris-orange" onclick="handleFinalReview(this, true)">B. Rectas Perpendiculares</button>
+                    <button class="tap-btn bg-escolaris-bg text-left p-3 rounded-lg border hover:border-escolaris-orange" onclick="handleFinalReview(this, false)">C. Rectas Paralelas</button>
+                </div>
+            </div>
 
-    prevBtn.addEventListener('click',()=>{
-      if(current>0){current--;updateSlide();}
-    });
+            <div id="review-feedback" class="feedback-overlay">
+                <div class="bg-white p-8 rounded-2xl shadow-2xl max-w-md border-t-8 border-escolaris-orange text-center">
+                    <h3 id="rf-title" class="text-3xl font-bold mb-4">Feedback</h3>
+                    <p id="rf-msg" class="text-lg text-gray-700 mb-8">Message</p>
+                    <button id="rf-btn" onclick="document.getElementById('review-feedback').classList.remove('active')" class="tap-btn bg-escolaris-blue text-white px-8 py-3 rounded-full font-bold text-lg w-full">Botón</button>
+                </div>
+            </div>
+        </div>
 
-    nextBtn.addEventListener('click',()=>{
-      if(current<total-1){current++;updateSlide();}
-    });
+        <!-- 12. Metacognición -->
+        <div class="slide items-center justify-center bg-escolaris-bg" id="slide-12">
+            <div class="bg-white p-10 rounded-3xl shadow-xl max-w-2xl text-center w-full">
+                <h2 class="text-3xl font-bold text-escolaris-orange mb-6">¿Qué aprendí hoy? 🌟</h2>
+                <div class="space-y-6 text-left">
+                    <div class="bg-blue-50 p-4 rounded-xl flex gap-4 items-start">
+                        <span class="text-2xl">💭</span>
+                        <p class="text-lg text-escolaris-blue">Piensa en un objeto de tu casa que tenga <b>rectas paralelas</b>. (Puede ser una ventana, una mesa...)</p>
+                    </div>
+                    <div class="bg-yellow-50 p-4 rounded-xl flex gap-4 items-start">
+                        <span class="text-2xl">📐</span>
+                        <p class="text-lg text-escolaris-blue">Toca con tus dedos la esquina de este dispositivo. ¿Qué tipo de <b>ángulo</b> forma? (¡Exacto, es recto!)</p>
+                    </div>
+                </div>
+                <button onclick="nextSlide()" class="mt-8 tap-btn bg-escolaris-yellow text-escolaris-blue px-8 py-3 rounded-full font-bold text-lg shadow-md hover:bg-yellow-400">
+                    Continuar al Cierre
+                </button>
+            </div>
+        </div>
 
-    document.addEventListener('keydown',(event)=>{
-      if(event.key === 'ArrowLeft' && current>0){current--;updateSlide();}
-      if(event.key === 'ArrowRight' && current<total-1){current++;updateSlide();}
-    });
+        <!-- 13. Cierre -->
+        <div class="slide items-center justify-center bg-escolaris-blue" id="slide-13">
+            <div class="text-center text-white">
+                <div class="relative w-40 h-40 mx-auto mb-6">
+                    <svg class="w-full h-full text-escolaris-yellow animate-bounce-slow" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                </div>
+                <h1 class="text-5xl font-bold mb-4 text-escolaris-yellow">¡Felicidades!</h1>
+                <p class="text-2xl mb-8 text-escolaris-bg">Has completado la lección 1.</p>
+                <p class="text-lg opacity-90 max-w-md mx-auto">Ahora eres un experto reconociendo ángulos y tipos de rectas en el mundo que te rodea.</p>
+            </div>
+        </div>
 
-    document.querySelectorAll('.hotspot').forEach(button=>{
-      button.addEventListener('click',()=>{
-        document.getElementById('exploreText').textContent = button.dataset.explore;
-      });
-    });
+        <!-- Progress Bar at bottom -->
+        <div class="w-full h-1.5 bg-gray-200 absolute bottom-0 left-0">
+            <div id="progress-bar-fill" class="h-full bg-escolaris-yellow transition-all duration-300 w-0"></div>
+        </div>
 
-    document.querySelectorAll('.option[data-answer]').forEach(button=>{
-      button.addEventListener('click',()=>{
-        const result = document.getElementById('q1Result');
-        result.textContent = button.dataset.feedback;
-        result.className = 'result ' + (button.dataset.answer === 'good' ? 'good' : 'bad');
-      });
-    });
+    </div>
 
-    document.querySelectorAll('.choice[data-game]').forEach(button=>{
-      button.addEventListener('click',()=>{
-        const result = document.getElementById('gameResult');
-        result.textContent = button.dataset.feedback;
-        result.className = 'result ' + (button.dataset.game === 'good' ? 'good' : 'bad');
-      });
-    });
+    <script>
+        // State
+        let currentSlide = 1;
+        const totalSlides = 13;
 
-    document.querySelectorAll('.app-option').forEach(button=>{
-      button.addEventListener('click',()=>{
-        const result = document.getElementById('appResult');
-        result.textContent = button.dataset.feedback;
-        result.className = 'result neutral';
-      });
-    });
+        // Init dots
+        const dotsContainer = document.getElementById('progress-dots');
+        for(let i=1; i<=totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.className = `w-2 h-2 rounded-full transition-colors ${i === 1 ? 'bg-escolaris-orange' : 'bg-gray-300'}`;
+            dot.id = `dot-${i}`;
+            dotsContainer.appendChild(dot);
+        }
 
-    const reviewItems = [
-      {
-        question:'¿Qué tipo de ángulo mide menos de 90°?',
-        options:['Agudo','Recto','Obtuso'],
-        correct:'Agudo',
-        feedback:'Correcto. El ángulo agudo mide menos de 90°.'
-      },
-      {
-        question:'¿Qué tipo de rectas no se cruzan aunque se alarguen?',
-        options:['Paralelas','Perpendiculares','Obtusas'],
-        correct:'Paralelas',
-        feedback:'Correcto. Las rectas paralelas mantienen la misma dirección y no se cruzan.'
-      },
-      {
-        question:'¿Qué forman dos rectas perpendiculares al cruzarse?',
-        options:['Un ángulo recto','Un ángulo agudo siempre','Dos rectas paralelas'],
-        correct:'Un ángulo recto',
-        feedback:'Correcto. Las rectas perpendiculares se cruzan formando ángulos de 90°.'
-      },
-      {
-        question:'¿Qué instrumento se usa para medir ángulos?',
-        options:['Transportador','Regla únicamente','Compás'],
-        correct:'Transportador',
-        feedback:'Correcto. El transportador ayuda a medir ángulos en grados.'
-      }
-    ];
+        // Navigation functions
+        function updateNavigation() {
+            // Hide/Show arrows based on current slide
+            document.getElementById('prev-btn').style.display = currentSlide === 1 ? 'none' : 'flex';
+            document.getElementById('next-btn').style.display = currentSlide === totalSlides ? 'none' : 'flex';
 
-    let reviewIndex = 0;
+            // Update classes
+            document.querySelectorAll('.slide').forEach((slide, index) => {
+                if(index + 1 === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
 
-    function renderReview(){
-      const item = reviewItems[reviewIndex];
-      const question = document.getElementById('reviewQuestion');
-      const options = document.getElementById('reviewOptions');
-      const result = document.getElementById('reviewResult');
-      question.textContent = item.question;
-      options.innerHTML = '';
-      result.className = 'result';
-      result.textContent = '';
-      item.options.forEach(option=>{
-        const button = document.createElement('button');
-        button.className = 'option';
-        button.textContent = option;
-        button.addEventListener('click',()=>{
-          if(option === item.correct){
-            result.textContent = item.feedback;
-            result.className = 'result good';
-          }else{
-            result.textContent = 'Todavía no. Revisa la explicación e intenta nuevamente.';
-            result.className = 'result bad';
-          }
+            // Update Progress dots & bar
+            for(let i=1; i<=totalSlides; i++) {
+                document.getElementById(`dot-${i}`).className = `w-2 h-2 rounded-full transition-colors ${i <= currentSlide ? 'bg-escolaris-orange' : 'bg-gray-300'}`;
+            }
+            document.getElementById('progress-bar-fill').style.width = `${(currentSlide / totalSlides) * 100}%`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateNavigation();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateNavigation();
+            }
+        }
+
+        // Add keyboard support (left/right arrows) - good for accessibility even if mobile focused
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
         });
-        options.appendChild(button);
-      });
-    }
 
-    document.getElementById('nextReview').addEventListener('click',()=>{
-      reviewIndex = (reviewIndex + 1) % reviewItems.length;
-      renderReview();
-    });
+        // Interactivity: Slide 7 (Exploration)
+        function showExplorationInfo(title, desc) {
+            document.getElementById('exp-title').innerText = title;
+            document.getElementById('exp-desc').innerText = desc;
+            document.getElementById('exploration-modal').classList.remove('hidden');
+        }
+        function closeExplorationInfo() {
+            document.getElementById('exploration-modal').classList.add('hidden');
+        }
 
-    buildDots();
-    updateSlide();
-    renderReview();
-  </script>
+        // Interactivity: Slide 8 (Quiz)
+        function handleQuizAnswer(btnElement, isCorrect, message) {
+            const modal = document.getElementById('quiz-feedback-1');
+            const title = document.getElementById('qf1-title');
+            const msg = document.getElementById('qf1-msg');
+            const btn = document.getElementById('qf1-btn');
+            const iconContainer = document.getElementById('qf1-icon');
+
+            if (isCorrect) {
+                title.innerText = "¡Correcto!";
+                title.className = "text-3xl font-bold mb-4 text-green-600";
+                msg.innerHTML = message;
+                btn.innerText = "Continuar";
+                btn.className = "tap-btn bg-green-600 text-white px-8 py-3 rounded-full font-bold text-lg w-full";
+                btn.onclick = () => { modal.classList.remove('active'); nextSlide(); };
+                iconContainer.innerHTML = `<svg class="w-16 h-16 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>`;
+            } else {
+                title.innerText = "Casi lo logras...";
+                title.className = "text-3xl font-bold mb-4 text-escolaris-red";
+                msg.innerHTML = message;
+                btn.innerText = "Reintentar";
+                btn.className = "tap-btn bg-escolaris-red text-white px-8 py-3 rounded-full font-bold text-lg w-full";
+                btn.onclick = () => modal.classList.remove('active');
+                iconContainer.innerHTML = `<svg class="w-16 h-16 text-escolaris-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+            }
+            modal.classList.add('active');
+        }
+
+        // Interactivity: Slide 9 (Game)
+        function handleGameAnswer(element, isCorrect, message) {
+            const modal = document.getElementById('game-feedback');
+            const title = document.getElementById('gf-title');
+            const msg = document.getElementById('gf-msg');
+            const btn = document.getElementById('gf-btn');
+
+            if (isCorrect) {
+                title.innerText = "¡Excelente!";
+                title.className = "text-3xl font-bold mb-4 text-green-600";
+                msg.innerText = message;
+                btn.innerText = "¡Avanzar!";
+                btn.className = "tap-btn bg-green-600 text-white px-8 py-3 rounded-full font-bold text-lg w-full";
+                btn.onclick = () => { modal.classList.remove('active'); nextSlide(); };
+            } else {
+                title.innerText = "Revisa bien...";
+                title.className = "text-3xl font-bold mb-4 text-escolaris-orange";
+                msg.innerText = message;
+                btn.innerText = "Intentar de nuevo";
+                btn.className = "tap-btn bg-escolaris-orange text-white px-8 py-3 rounded-full font-bold text-lg w-full";
+                btn.onclick = () => modal.classList.remove('active');
+            }
+            modal.classList.add('active');
+        }
+
+        // Interactivity: Simple Alert
+        function showSimpleAlert(msg, isCorrect) {
+            const modal = document.getElementById('simple-alert');
+            document.getElementById('sa-msg').innerText = msg;
+            
+            const btn = modal.querySelector('button');
+            if (isCorrect) {
+                btn.innerText = "Siguiente actividad";
+                btn.onclick = () => { closeSimpleAlert(); nextSlide(); };
+            } else {
+                btn.innerText = "Intentar otra opción";
+                btn.onclick = closeSimpleAlert;
+            }
+            
+            modal.classList.add('active');
+        }
+        function closeSimpleAlert() {
+            document.getElementById('simple-alert').classList.remove('active');
+        }
+
+        // Interactivity: Slide 11 (Final Review)
+        function handleFinalReview(btnElement, isCorrect) {
+            const modal = document.getElementById('review-feedback');
+            const title = document.getElementById('rf-title');
+            const msg = document.getElementById('rf-msg');
+            const btn = document.getElementById('rf-btn');
+
+            if (isCorrect) {
+                title.innerText = "¡Respuesta Perfecta!";
+                title.style.color = "#244b5a"; // Escolaris Blue
+                msg.innerText = "¡Exacto! Las rectas perpendiculares forman cuatro esquinas de 90 grados (ángulos rectos).";
+                btn.innerText = "Ir a la conclusión";
+                btn.style.backgroundColor = "#244b5a";
+                btn.onclick = () => { modal.classList.remove('active'); nextSlide(); };
+            } else {
+                title.innerText = "¡Inténtalo de nuevo!";
+                title.style.color = "#db6015"; // Escolaris Orange
+                msg.innerText = "Recuerda: Si forman una cruz perfecta con esquinas de 90 grados, tienen un nombre especial que empieza con 'P'.";
+                btn.innerText = "Reintentar";
+                btn.style.backgroundColor = "#db6015";
+                btn.onclick = () => modal.classList.remove('active');
+            }
+            modal.classList.add('active');
+        }
+
+        // Initialize state
+        updateNavigation();
+
+    </script>
 </body>
 </html>
