@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Guía Didáctica Interactiva | Matemáticas 4° Primaria | Lección 1</title>
+  <style>
+    :root{
+      --naranja:#db6015;
+      --amarillo:#f7be00;
+      --azul:#244b5a;
+      --rojo:#993921;
+      --fondo:#f0f8ff;
+      --blanco:#ffffff;
+      --texto:#24313a;
+      --gris:#edf4f7;
+      --verde:#2d8a57;
+      --sombra:0 18px 40px rgba(36,75,90,.14);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+
+    html,body{
+      width:100%;
+      min-height:100%;
+      overflow:hidden;
+    }
+
+    body{
+      font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background:linear-gradient(135deg,var(--fondo),#ffffff 58%,#fff5d6);
+      color:var(--texto);
+    }
+
+    .app{
+      width:100vw;
+      height:100vh;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .slides{
+      width:100%;
+      height:100%;
+      display:flex;
+      transition:transform .45s ease;
+    }
+
+    .slide{
+      min-width:100%;
+      height:100%;
+      padding:clamp(20px,4vw,46px) clamp(58px,8vw,96px);
+      display:grid;
+      place-items:center;
+      position:relative;
+    }
+
+    .page{
+      width:min(1100px,100%);
+      height:min(680px,92vh);
+      background:rgba(255,255,255,.92);
+      border:1px solid rgba(36,75,90,.12);
+      border-radius:32px;
+      box-shadow:var(--sombra);
+      padding:clamp(22px,4vw,44px);
+      position:relative;
+      overflow:auto;
+    }
+
+    .page::before{
+      content:"";
+      position:absolute;
+      inset:14px;
+      border:1px solid rgba(36,75,90,.08);
+      border-radius:24px;
+      pointer-events:none;
+    }
+
+    .brand{
+      position:absolute;
+      top:18px;
+      left:24px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:800;
+      color:var(--azul);
+      z-index:2;
+      font-size:.95rem;
+    }
+
+    .owl{
+      width:38px;
+      height:38px;
+      border-radius:50%;
+      background:radial-gradient(circle at 50% 43%, #fff 0 27%, var(--amarillo) 28% 54%, var(--naranja) 55% 100%);
+      border:3px solid var(--azul);
+      position:relative;
+      box-shadow:0 6px 14px rgba(36,75,90,.16);
+    }
+
+    .owl::before,.owl::after{
+      content:"";
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:var(--azul);
+      position:absolute;
+      top:11px;
+    }
+    .owl::before{left:9px}
+    .owl::after{right:9px}
+
+    .lesson-tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(219,96,21,.12);
+      border:1px solid rgba(219,96,21,.18);
+      color:var(--rojo);
+      font-weight:800;
+      font-size:.92rem;
+      margin-bottom:16px;
+    }
+
+    h1,h2,h3{
+      color:var(--azul);
+      font-weight:900;
+      line-height:1.08;
+    }
+
+    h1{
+      font-size:clamp(2.2rem,5vw,4.6rem);
+      max-width:880px;
+      letter-spacing:-1.4px;
+      margin-bottom:16px;
+    }
+
+    h2{
+      font-size:clamp(1.8rem,3.5vw,3.15rem);
+      letter-spacing:-.7px;
+      margin-bottom:18px;
+    }
+
+    h3{
+      font-size:1.25rem;
+      margin-bottom:8px;
+    }
+
+    p{
+      font-size:clamp(1rem,1.5vw,1.22rem);
+      line-height:1.55;
+      color:#42535b;
+    }
+
+    .lead{
+      font-size:clamp(1.15rem,2vw,1.55rem);
+      max-width:840px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:28px;
+      align-items:center;
+      height:100%;
+    }
+
+    .hero-art{
+      background:linear-gradient(135deg,rgba(247,190,0,.25),rgba(219,96,21,.12));
+      border:1px solid rgba(219,96,21,.16);
+      border-radius:30px;
+      min-height:390px;
+      display:grid;
+      place-items:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .big-protractor{
+      width:min(360px,80%);
+      aspect-ratio:2/1;
+      border:16px solid var(--naranja);
+      border-bottom:none;
+      border-radius:360px 360px 0 0;
+      position:relative;
+      background:rgba(255,255,255,.55);
+    }
+
+    .big-protractor::before{
+      content:"90°";
+      position:absolute;
+      left:50%;
+      bottom:22px;
+      transform:translateX(-50%);
+      color:var(--azul);
+      font-weight:900;
+      font-size:2rem;
+    }
+
+    .ray-one,.ray-two{
+      position:absolute;
+      height:8px;
+      width:160px;
+      background:var(--azul);
+      left:50%;
+      bottom:0;
+      transform-origin:left center;
+      border-radius:999px;
+    }
+    .ray-one{transform:rotate(0deg)}
+    .ray-two{transform:rotate(-48deg)}
+
+    .objectives,.cards,.two-col,.three-col{
+      display:grid;
+      gap:18px;
+      margin-top:18px;
+    }
+    .objectives{grid-template-columns:repeat(3,1fr)}
+    .two-col{grid-template-columns:1fr 1fr}
+    .three-col{grid-template-columns:repeat(3,1fr)}
+
+    .card{
+      background:#fff;
+      border:1px solid rgba(36,75,90,.12);
+      border-radius:24px;
+      padding:22px;
+      box-shadow:0 12px 28px rgba(36,75,90,.08);
+    }
+
+    .icon{
+      width:48px;
+      height:48px;
+      display:grid;
+      place-items:center;
+      border-radius:16px;
+      background:rgba(247,190,0,.25);
+      color:var(--azul);
+      font-size:1.8rem;
+      margin-bottom:10px;
+      font-weight:900;
+    }
+
+    .soft{
+      background:linear-gradient(135deg,#fff,rgba(240,248,255,.8));
+    }
+
+    .vocab{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+      margin-top:18px;
+    }
+
+    .mini-visual{
+      height:120px;
+      border-radius:20px;
+      background:#f7fafb;
+      border:1px dashed #bfd0d6;
+      margin-top:12px;
+      position:relative;
+      display:grid;
+      place-items:center;
+      color:var(--naranja);
+      font-size:3.4rem;
+      font-weight:900;
+    }
+
+    .angle-acute::before,
+    .angle-right::before,
+    .angle-obtuse::before{
+      content:"";
+      position:absolute;
+      width:90px;
+      height:6px;
+      background:var(--azul);
+      left:calc(50% - 20px);
+      top:62px;
+      border-radius:999px;
+      transform-origin:left center;
+    }
+
+    .angle-acute::after,
+    .angle-right::after,
+    .angle-obtuse::after{
+      content:"";
+      position:absolute;
+      width:90px;
+      height:6px;
+      background:var(--naranja);
+      left:calc(50% - 20px);
+      top:62px;
+      border-radius:999px;
+      transform-origin:left center;
+    }
+    .angle-acute::after{transform:rotate(-42deg)}
+    .angle-right::after{transform:rotate(-90deg)}
+    .angle-obtuse::after{transform:rotate(-132deg)}
+
+    .line-demo{
+      height:210px;
+      border-radius:22px;
+      background:#f8fbfc;
+      border:1px solid #dbe4e8;
+      position:relative;
+      margin-top:14px;
+    }
+
+    .parallel-a,.parallel-b,.perp-a,.perp-b{
+      position:absolute;
+      background:var(--azul);
+      border-radius:999px;
+    }
+    .parallel-a{width:260px;height:7px;left:60px;top:60px;background:var(--verde)}
+    .parallel-b{width:260px;height:7px;left:60px;top:130px;background:var(--verde)}
+    .perp-a{width:7px;height:150px;right:180px;top:30px;background:var(--rojo)}
+    .perp-b{width:190px;height:7px;right:88px;top:102px;background:var(--rojo)}
+
+    .explore-area{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:22px;
+      align-items:stretch;
+      margin-top:18px;
+    }
+
+    .room{
+      min-height:380px;
+      border-radius:26px;
+      background:#fff;
+      border:5px solid var(--azul);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .wall-title{
+      position:absolute;
+      top:14px;
+      left:18px;
+      background:var(--azul);
+      color:#fff;
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:800;
+      font-size:.85rem;
+      z-index:2;
+    }
+
+    .room .desk{
+      position:absolute;
+      width:190px;
+      height:85px;
+      background:rgba(247,190,0,.45);
+      border:4px solid var(--amarillo);
+      border-radius:18px;
+      left:70px;
+      bottom:54px;
+    }
+
+    .room .window{
+      position:absolute;
+      width:170px;
+      height:105px;
+      border:6px solid var(--naranja);
+      border-radius:12px;
+      right:70px;
+      top:70px;
+    }
+
+    .room .window::before{
+      content:"";
+      position:absolute;
+      top:45%;
+      left:0;
+      width:100%;
+      height:5px;
+      background:var(--naranja);
+    }
+
+    .room .window::after{
+      content:"";
+      position:absolute;
+      left:48%;
+      top:0;
+      height:100%;
+      width:5px;
+      background:var(--naranja);
+    }
+
+    .room .floor-a,.room .floor-b{
+      position:absolute;
+      left:42px;
+      width:350px;
+      height:6px;
+      background:var(--verde);
+      border-radius:999px;
+    }
+    .room .floor-a{top:170px}
+    .room .floor-b{top:245px}
+
+    .hotspot{
+      position:absolute;
+      width:40px;
+      height:40px;
+      border-radius:50%;
+      background:var(--naranja);
+      color:#fff;
+      border:4px solid #fff;
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      box-shadow:0 8px 18px rgba(219,96,21,.3);
+      cursor:pointer;
+      z-index:4;
+    }
+    .hotspot:focus{outline:4px solid rgba(247,190,0,.75)}
+    .h1{left:55px;top:155px}
+    .h2{right:228px;top:52px}
+    .h3{right:145px;top:128px}
+    .h4{left:290px;top:222px}
+
+    .feedback-panel{
+      background:linear-gradient(135deg,var(--azul),#356b7b);
+      color:#fff;
+      border-radius:26px;
+      padding:24px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      border-bottom:8px solid var(--amarillo);
+      min-height:260px;
+    }
+    .feedback-panel h3{color:#fff}
+    .feedback-panel p{color:#eef7fa}
+
+    .activity{
+      margin-top:18px;
+      background:#f8fbfc;
+      border:1px solid #dbe4e8;
+      border-radius:26px;
+      padding:22px;
+    }
+
+    .options{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+      margin-top:16px;
+    }
+
+    button.option,button.choice,button.step-btn,button.small-btn{
+      border:none;
+      border-radius:18px;
+      background:#fff;
+      color:var(--azul);
+      border:2px solid rgba(36,75,90,.16);
+      padding:15px 16px;
+      font-family:inherit;
+      font-size:1rem;
+      font-weight:800;
+      cursor:pointer;
+      box-shadow:0 8px 18px rgba(36,75,90,.08);
+      transition:transform .15s ease, background .15s ease, border .15s ease;
+      min-height:54px;
+    }
+
+    button.option:hover,button.choice:hover,button.step-btn:hover,button.small-btn:hover,
+    button.option:focus,button.choice:focus,button.step-btn:focus,button.small-btn:focus{
+      transform:translateY(-1px);
+      outline:none;
+      border-color:var(--naranja);
+    }
+
+    .result{
+      margin-top:16px;
+      padding:16px;
+      border-radius:18px;
+      font-weight:700;
+      display:none;
+    }
+    .result.good{display:block;background:rgba(45,138,87,.12);color:#216642;border:1px solid rgba(45,138,87,.22)}
+    .result.bad{display:block;background:rgba(153,57,33,.10);color:var(--rojo);border:1px solid rgba(153,57,33,.18)}
+    .result.neutral{display:block;background:rgba(247,190,0,.16);color:#715200;border:1px solid rgba(247,190,0,.24)}
+
+    .classification{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+      margin-top:16px;
+    }
+
+    .class-card{
+      background:#fff;
+      border:2px solid rgba(36,75,90,.12);
+      border-radius:22px;
+      padding:16px;
+      text-align:center;
+      cursor:pointer;
+      min-height:150px;
+    }
+    .class-card.selected{border-color:var(--naranja);background:rgba(219,96,21,.08)}
+    .class-card .mini-visual{height:80px;margin:8px 0 0}
+
+    .step-list{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+      margin-top:16px;
+    }
+    .step-btn.active{background:var(--azul);color:#fff;border-color:var(--azul)}
+
+    .reflection-box{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+      margin-top:18px;
+    }
+    .reflection{
+      background:linear-gradient(135deg,#fff,rgba(240,248,255,.9));
+      border:1px solid rgba(36,75,90,.12);
+      border-radius:24px;
+      padding:22px;
+      min-height:190px;
+    }
+    .reflection .line{
+      margin-top:18px;
+      height:12px;
+      border-bottom:3px dashed #c9d8de;
+    }
+
+    .seal{
+      width:190px;
+      height:190px;
+      border-radius:50%;
+      background:radial-gradient(circle,#fff 0 38%,var(--amarillo) 39% 62%,var(--naranja) 63% 100%);
+      border:8px solid var(--azul);
+      display:grid;
+      place-items:center;
+      color:var(--azul);
+      font-size:4rem;
+      font-weight:900;
+      box-shadow:0 18px 40px rgba(36,75,90,.18);
+      margin:auto;
+    }
+
+    .progress{
+      position:absolute;
+      bottom:18px;
+      left:50%;
+      transform:translateX(-50%);
+      display:flex;
+      gap:7px;
+      z-index:10;
+    }
+    .dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:rgba(36,75,90,.24);
+    }
+    .dot.active{background:var(--naranja);width:24px;border-radius:999px}
+
+    .arrow{
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      z-index:20;
+      width:56px;
+      height:86px;
+      border:none;
+      border-radius:22px;
+      background:rgba(255,255,255,.9);
+      color:var(--azul);
+      font-size:3rem;
+      font-weight:900;
+      cursor:pointer;
+      box-shadow:0 12px 28px rgba(36,75,90,.16);
+      display:grid;
+      place-items:center;
+      transition:transform .15s ease, background .15s ease;
+    }
+    .arrow:hover,.arrow:focus{background:var(--amarillo);outline:none;transform:translateY(-50%) scale(1.03)}
+    .arrow.left{left:16px}
+    .arrow.right{right:16px}
+    .arrow[disabled]{opacity:.28;cursor:not-allowed}
+
+    .page-number{
+      position:absolute;
+      right:28px;
+      top:24px;
+      background:rgba(36,75,90,.08);
+      color:var(--azul);
+      padding:7px 12px;
+      border-radius:999px;
+      font-weight:800;
+      font-size:.88rem;
+    }
+
+    .hidden{display:none!important}
+
+    @media (max-width:850px){
+      html,body{overflow:hidden}
+      .slide{padding:16px 54px}
+      .page{
+        height:94vh;
+        padding:22px;
+        border-radius:24px;
+      }
+      .brand{
+        position:relative;
+        top:auto;
+        left:auto;
+        margin-bottom:16px;
+      }
+      h1{font-size:2.35rem}
+      h2{font-size:2rem}
+      .hero-grid,.objectives,.two-col,.three-col,.vocab,.explore-area,.options,.classification,.step-list,.reflection-box{
+        grid-template-columns:1fr;
+      }
+      .hero-art{min-height:250px}
+      .room{min-height:330px}
+      .arrow{width:44px;height:70px;font-size:2.4rem;border-radius:18px}
+      .arrow.left{left:7px}
+      .arrow.right{right:7px}
+      .page-number{right:18px;top:18px}
+    }
+  </style>
+</head>
+<body>
+  <main class="app" aria-label="Guía didáctica interactiva de Matemáticas">
+    <button class="arrow left" id="prevBtn" aria-label="Ir a la diapositiva anterior">‹</button>
+    <button class="arrow right" id="nextBtn" aria-label="Ir a la diapositiva siguiente">›</button>
+
+    <section class="slides" id="slides">
+      <article class="slide">
+        <div class="page">
+          <div class="page-number">1 / 12</div>
+          <div class="hero-grid">
+            <div>
+              <div class="brand"><div class="owl"></div><span>Colegio Escolaris</span></div>
+              <span class="lesson-tag">Matemáticas · 4° primaria · Lección 1</span>
+              <h1>Ángulos y tipos de rectas</h1>
+              <p class="lead">Hoy aprenderás a reconocer ángulos y rectas en objetos que puedes encontrar en casa, en la escuela y en tu comunidad.</p>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="big-protractor">
+                <span class="ray-one"></span>
+                <span class="ray-two"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <div class="page">
+          <div class="page-number">2 / 12</div>
+          <div class="brand"><div class="owl"></div><span>Objetivos de aprendizaje</span></div>
+          <span class="lesson-tag">Al terminar esta guía podrás...</span>
+          <h2>¿Qué aprenderás?</h2>
+          <div class="objectives">
+            <div class="card soft"><div class="icon">∠</div><h3>Clasificar ángulos</h3><p>Reconocer ángulos agudos, rectos y obtusos.</p></div>
+            <div class="card soft"><div class="icon">📐</div><h3>Medir ángulos</h3><p>Comprender que los ángulos se miden en grados.</p></div>
+            <div class="card soft"><div class="icon">∥</div><h3>Identificar rectas</h3><p>Distinguir rectas paralelas y perpendiculares en el entorno.</p></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <div class="page">
+          <div class="page-number">3 / 12</div>
+          <div class="brand"><div class="owl"></div><span>Antes de empezar</span></div>
+          <span class="lesson-tag">Activación de conocimientos previos</span>
+          <h2>Observa y piensa</h2>
+          <p class="lead">Antes de estudiar, mira a tu alrededor. La matemática también está en los objetos cotidianos.</p>
+          <div class="three-col">
+            <div class="card"><div class="icon">🚪</div><h3>Puertas</h3><p>¿Qué forma tienen sus esquinas?</p></div>
+            <div class="card"><div class="icon">🪟</div><h3>Ventanas</h3><p>¿Sus lados se cruzan o van en la misma dirección?</p></div>
+            <div class="card"><div class="icon">📘</div><h3>Cuadernos</h3><p>¿Puedes encontrar ángulos rectos?</p></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <div class="page">
+          <div class="page-number">4 / 12</div>
+          <div class="brand"><div class="owl"></div><span>Palabras clave</span></div>
+          <span class="lesson-tag">Conceptos esenciales</span>
+          <h2>Primero, tres ideas importantes</h2>
+          <div class="vocab">
+            <div class="card">
+              <h3>Ángulo agudo</h3>
+              <p>Mide menos de 90°.</p>
+              <div class="mini-visual angle-acute"></div>
+            </div>
+            <div class="card">
+              <h3>Ángulo recto</h3>
+              <p>Mide exactamente 90°.</p>
+              <div class="mini-visual angle-right"></div>
+            </div>
+            <div class="card">
+              <h3>Ángulo obtuso</h3>
+              <p>Mide más de 90° y menos de 180°.</p>
+              <div class="mini-visual angle-obtuse"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <div class="page">
+          <div class="page-number">5 / 12</div>
+          <div class="brand"><div class="owl"></div><span>Contenido principal</span></div>
+          <span class="lesson-tag">Ángulos</span>
+          <h2>¿Qué es un ángulo?</h2>
+          <div class="two-col">
+            <div class="card soft">
+              <h3>Idea clave</h3>
+              <p>Un ángulo se forma cuando dos líneas o rayos se unen en un mismo punto. Ese punto se llama vértice.</p>
+              <p style="margin-top:10px">Los ángulos se pueden comparar y medir usando grados.</p>
+            </div>
+            <div class="card">
+              <h3>Ejemplo visual</h3>
+              <div class="mini-visual angle-right"></div>
+              <p style="margin-top:10px">La esquina de una hoja o de una mesa suele formar un ángulo recto.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <div class="page">
+          <div class="page-number">6 / 12</div>
+          <div class="brand"><div class="owl"></div><span>Contenido principal</span></div>
+          <span class="lesson-tag">Tipos de rectas</span>
+          <h2>Rectas paralelas y perpendiculares</h2>
+          <div class="two-col">
+            <div class="card soft">
+              <h3>Rectas paralelas</h3>
+              <p>Van en la misma dirección y no se cruzan, aunque se alarguen.</p>
+              <h3 style="margin-top:18px">Rectas perpendiculares</h3>
+              <p>Se cruzan formando un ángulo recto de 90°.</p>
+            </div>
+            <div class="card">
+              <h3>Mira el esquema</h3>
+              <div class="line-demo">
+                <span class="parallel-a"></span>
+                <span class="parallel-b"></span>
+                <span class="perp-a"></span>
+                <span class="perp-b"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <div class="page">
+          <div class="page-number">7 / 12</div>
+          <div class="brand"><div class="owl"></div><span>Exploración visual</span></div>
+          <span class="lesson-tag">Haz clic para explorar</span>
+          <h2>Encuentra ángulos y rectas en una habitación</h2>
+          <div class="explore-area">
+            <div class="room" aria-label="Habitación con puntos interactivos">
+              <div class="wall-title">Toca los puntos naranjas</div>
+              <div class="desk"></div>
+              <div class="window"></div>
+              <span class="floor-a"></span>
+              <span class="floor-b"></span>
+              <button class="hotspot h1" data-explore="La esquina del piso forma un ángulo recto: mide 90°." aria-label="Explorar esquina del piso">1</button>
+              <button class="hotspot h2" data-explore="La ventana tiene lados perpendiculares: se cruzan formando ángulos rectos." aria-label="Explorar ventana">2</button>
+              <button class="hotspot h3" data-explore="Los lados opuestos de la ventana son paralelos: no se cruzan." aria-label="Explorar lados de ventana">3</button>
+              <button class="hotspot h4" data-explore="Las líneas verdes del piso son paralelas: mantienen la misma dirección." aria-label="Explorar líneas del piso">4</button>
+            </div>
+            <div class="feedback-panel">
+              <h3>Explora la imagen</h3>
+              <p id="exploreText">Toca un punto naranja para descubrir una explicación.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <div class="page">
+          <div class="page-number">8 / 12</div>
+          <div class="brand"><div class="owl"></div><span>Actividad de comprensión</span></div>
+          <span class="lesson-tag">Elige la respuesta correcta</span>
+          <h2>Pregunta 1</h2>
+          <div class="activity">
+            <h3>Un ángulo que mide exactamente 90° se llama...</h3>
+            <div class="options">
+              <button class="option" data-answer="bad" data-feedback="No exactamente. Un ángulo agudo mide menos de 90°. Intenta nuevamente.">Ángulo agudo</button>
+              <button class="option" data-answer="good" data-feedback="Correcto. Un ángulo recto mide exactamente 90°.">Ángulo recto</button>
+              <button class="option" data-answer="bad" data-feedback="No exactamente. Un ángulo obtuso mide más de 90° y menos de 180°. Intenta nuevamente.">Ángulo obtuso</button>
+              <button class="option" data-answer="bad" data-feedback="No. Las rectas paralelas son líneas que no se cruzan; no son un tipo de ángulo.">Rectas paralelas</button>
+            </div>
+            <div class="result" id="q1Result"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <div class="page">
+          <div class="page-number">9 / 12</div>
+          <div class="brand"><div class="owl"></div><span>Juego educativo</span></div>
+          <span class="lesson-tag">Clasifica el ángulo</span>
+          <h2>¿Qué tipo de ángulo es?</h2>
+          <p>Observa la imagen y toca la opción correcta.</p>
+          <div class="activity">
+            <div class="mini-visual angle-obtuse" style="height:150px"></div>
+            <div class="classification">
+              <button class="choice" data-game="bad" data-feedback="Revisa otra vez. Este ángulo es mayor que 90°, por eso no es agudo.">Agudo</button>
+              <button class="choice" data-game="bad" data-feedback="Casi. Un ángulo recto mide exactamente 90°. Este está más abierto.">Recto</button>
+              <button class="choice" data-game="good" data-feedback="Correcto. Es un ángulo obtuso porque mide más de 90° y menos de 180°.">Obtuso</button>
+            </div>
+            <div class="result" id="gameResult"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <div class="page">
+          <div class="page-number">10 / 12</div>
+          <div class="brand"><div class="owl"></div><span>Aplicación práctica</span></div>
+          <span class="lesson-tag">Situación cotidiana</span>
+          <h2>Diseña un plano sencillo</h2>
+          <div class="two-col">
+            <div class="card soft">
+              <h3>Reto</h3>
+              <p>Dibuja una habitación, patio o aula. Luego identifica:</p>
+              <p style="margin-top:10px">1 ángulo recto, 1 ángulo agudo, 1 ángulo obtuso, 2 rectas paralelas y 2 rectas perpendiculares.</p>
+            </div>
+            <div class="activity">
+              <h3>¿Por dónde empezarías?</h3>
+              <div class="options">
+                <button class="option app-option" data-feedback="Buena elección. Observar objetos reales ayuda a encontrar ángulos y rectas con más facilidad.">Miraría objetos de mi casa</button>
+                <button class="option app-option" data-feedback="También funciona. Un plano simple permite representar líneas, esquinas y formas geométricas.">Dibujaría primero el plano</button>
+                <button class="option app-option" data-feedback="Puede ayudar, pero conviene observar primero el dibujo para saber qué vas a medir.">Tomaría el transportador</button>
+                <button class="option app-option" data-feedback="Mejor intenta empezar con objetos o dibujos. La memoria sola puede confundirte.">Lo haría solo de memoria</button>
+              </div>
+              <div class="result neutral" id="appResult">Toca una opción para recibir orientación.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <div class="page">
+          <div class="page-number">11 / 12</div>
+          <div class="brand"><div class="owl"></div><span>Repaso final</span></div>
+          <span class="lesson-tag">Responde y corrige</span>
+          <h2>Repasemos lo aprendido</h2>
+          <div class="activity">
+            <h3 id="reviewQuestion">Pregunta</h3>
+            <div class="options" id="reviewOptions"></div>
+            <div class="result" id="reviewResult"></div>
+            <button class="small-btn" id="nextReview" style="margin-top:14px;background:var(--azul);color:#fff">Otra pregunta</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <div class="page">
+          <div class="page-number">12 / 12</div>
+          <div class="brand"><div class="owl"></div><span>Cierre y reconocimiento</span></div>
+          <span class="lesson-tag">Metacognición</span>
+          <h2>¿Qué aprendí hoy?</h2>
+          <div class="reflection-box">
+            <div class="reflection"><h3>Aprendí que...</h3><div class="line"></div><div class="line"></div><div class="line"></div></div>
+            <div class="reflection"><h3>Lo más importante fue...</h3><div class="line"></div><div class="line"></div><div class="line"></div></div>
+            <div class="reflection"><h3>Ahora puedo...</h3><div class="line"></div><div class="line"></div><div class="line"></div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;align-items:center;margin-top:22px">
+            <div class="seal">✓</div>
+            <div>
+              <h2 style="margin-bottom:10px">¡Buen trabajo!</h2>
+              <p class="lead">Completaste la guía de la Lección 1. Ya puedes reconocer ángulos y tipos de rectas en tu entorno.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <div class="progress" id="progress" aria-hidden="true"></div>
+  </main>
+
+  <script>
+    const slides = document.getElementById('slides');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const progress = document.getElementById('progress');
+    const total = document.querySelectorAll('.slide').length;
+    let current = 0;
+
+    function buildDots(){
+      progress.innerHTML = '';
+      for(let i=0;i<total;i++){
+        const dot = document.createElement('span');
+        dot.className = 'dot' + (i===0 ? ' active' : '');
+        progress.appendChild(dot);
+      }
+    }
+
+    function updateSlide(){
+      slides.style.transform = `translateX(-${current * 100}%)`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === total - 1;
+      document.querySelectorAll('.dot').forEach((dot,index)=>{
+        dot.classList.toggle('active', index === current);
+      });
+    }
+
+    prevBtn.addEventListener('click',()=>{
+      if(current>0){current--;updateSlide();}
+    });
+
+    nextBtn.addEventListener('click',()=>{
+      if(current<total-1){current++;updateSlide();}
+    });
+
+    document.addEventListener('keydown',(event)=>{
+      if(event.key === 'ArrowLeft' && current>0){current--;updateSlide();}
+      if(event.key === 'ArrowRight' && current<total-1){current++;updateSlide();}
+    });
+
+    document.querySelectorAll('.hotspot').forEach(button=>{
+      button.addEventListener('click',()=>{
+        document.getElementById('exploreText').textContent = button.dataset.explore;
+      });
+    });
+
+    document.querySelectorAll('.option[data-answer]').forEach(button=>{
+      button.addEventListener('click',()=>{
+        const result = document.getElementById('q1Result');
+        result.textContent = button.dataset.feedback;
+        result.className = 'result ' + (button.dataset.answer === 'good' ? 'good' : 'bad');
+      });
+    });
+
+    document.querySelectorAll('.choice[data-game]').forEach(button=>{
+      button.addEventListener('click',()=>{
+        const result = document.getElementById('gameResult');
+        result.textContent = button.dataset.feedback;
+        result.className = 'result ' + (button.dataset.game === 'good' ? 'good' : 'bad');
+      });
+    });
+
+    document.querySelectorAll('.app-option').forEach(button=>{
+      button.addEventListener('click',()=>{
+        const result = document.getElementById('appResult');
+        result.textContent = button.dataset.feedback;
+        result.className = 'result neutral';
+      });
+    });
+
+    const reviewItems = [
+      {
+        question:'¿Qué tipo de ángulo mide menos de 90°?',
+        options:['Agudo','Recto','Obtuso'],
+        correct:'Agudo',
+        feedback:'Correcto. El ángulo agudo mide menos de 90°.'
+      },
+      {
+        question:'¿Qué tipo de rectas no se cruzan aunque se alarguen?',
+        options:['Paralelas','Perpendiculares','Obtusas'],
+        correct:'Paralelas',
+        feedback:'Correcto. Las rectas paralelas mantienen la misma dirección y no se cruzan.'
+      },
+      {
+        question:'¿Qué forman dos rectas perpendiculares al cruzarse?',
+        options:['Un ángulo recto','Un ángulo agudo siempre','Dos rectas paralelas'],
+        correct:'Un ángulo recto',
+        feedback:'Correcto. Las rectas perpendiculares se cruzan formando ángulos de 90°.'
+      },
+      {
+        question:'¿Qué instrumento se usa para medir ángulos?',
+        options:['Transportador','Regla únicamente','Compás'],
+        correct:'Transportador',
+        feedback:'Correcto. El transportador ayuda a medir ángulos en grados.'
+      }
+    ];
+
+    let reviewIndex = 0;
+
+    function renderReview(){
+      const item = reviewItems[reviewIndex];
+      const question = document.getElementById('reviewQuestion');
+      const options = document.getElementById('reviewOptions');
+      const result = document.getElementById('reviewResult');
+      question.textContent = item.question;
+      options.innerHTML = '';
+      result.className = 'result';
+      result.textContent = '';
+      item.options.forEach(option=>{
+        const button = document.createElement('button');
+        button.className = 'option';
+        button.textContent = option;
+        button.addEventListener('click',()=>{
+          if(option === item.correct){
+            result.textContent = item.feedback;
+            result.className = 'result good';
+          }else{
+            result.textContent = 'Todavía no. Revisa la explicación e intenta nuevamente.';
+            result.className = 'result bad';
+          }
+        });
+        options.appendChild(button);
+      });
+    }
+
+    document.getElementById('nextReview').addEventListener('click',()=>{
+      reviewIndex = (reviewIndex + 1) % reviewItems.length;
+      renderReview();
+    });
+
+    buildDots();
+    updateSlide();
+    renderReview();
+  </script>
+</body>
+</html>
